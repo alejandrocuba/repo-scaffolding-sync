@@ -2,10 +2,9 @@
 
 ## [1.2.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.1.1...v1.2.0) (2026-12-06)
 
-
 ### Features
 
-* add zelenia-labs/marketwaves to target repositories ([3ec4606](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/3ec4606f21f9fb338736bc2172f52cf2be714559))
+- add zelenia-labs/marketwaves to target repositories ([3ec4606](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/3ec4606f21f9fb338736bc2172f52cf2be714559))
 
 ## [1.1.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.1.0...v1.1.1) (2026-09-13)
 
