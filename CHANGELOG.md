@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.0...v1.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **ci:** publish github release after auto-merging release pr ([#16](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/16)) ([b3e6b34](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/b3e6b34b59fdb027db9ba309950eb234d2a4e627))
+
 ## [1.2.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.1.1...v1.2.0) (2026-12-06)
 
 ### Features
