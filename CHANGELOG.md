@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.1...v1.2.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **ci:** extend auto-merge polling window to 3 minutes ([#18](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/18)) ([8cf88ad](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/8cf88aded3a1130d75546a8605652674949dc00f))
+
 ## [1.2.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.0...v1.2.1) (2026-12-07)
 
 
