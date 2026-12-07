@@ -37,13 +37,13 @@ jobs:
           gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --auto --squash
 
           merged="false"
-          for i in 1 2 3 4 5; do
+          for i in $(seq 1 36); do
             state="$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json state --jq '.state')"
             if [ "$state" = "MERGED" ]; then
               merged="true"
               break
             fi
-            sleep 2
+            sleep 5
           done
           echo "merged=$merged" >> "$GITHUB_OUTPUT"
 
