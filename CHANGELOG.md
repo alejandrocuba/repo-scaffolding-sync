@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.2...v1.3.0) (2026-12-08)
+
+
+### Features
+
+* **templates:** add anti-slop design guardrails and compact core specs ([#20](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/20)) ([c5307df](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/c5307dfab429e790ca89781c6dc3c75f33a5a1fd))
+
 ## [1.2.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.1...v1.2.2) (2026-12-07)
 
 ### Bug Fixes
