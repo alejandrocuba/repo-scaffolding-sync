@@ -1,24 +1,49 @@
 # Design System Specification
 
 > [!IMPORTANT]
-> This document extends [Core Design Specification (DESIGN-SYSTEM.core.md)](DESIGN-SYSTEM.core.md).
-> All contributors and AI agents must adhere to the core design rules plus the project-specific rules defined below.
+> Extends [Core Design System Specification (DESIGN-SYSTEM.core.md)](DESIGN-SYSTEM.core.md).
+> Single source of truth for project brand identity, visual tokens, art direction, and approved exceptions. Local rules override core defaults; on discrepancies, ask the developer before altering existing styles.
 
-## 1. Project Visual Identity & Fonts
+## 1. Visual Direction & Brand Identity
 
-Define the project-specific typography and assets:
+- **Feeling (3 words)**: `[word, word, word]`
+- **What we are NOT**: `[e.g., corporate, cutesy, generic SaaS]`
+- **References & Inputs**: `[Figma links, mood board notes, structural references, or designer comments]`
+- **Do's & Don'ts**:
+  - **Do**: `[Core visual/layout signature moves]`
+  - **Don't**: `[3 things that would break this identity]`
 
-- **Primary Fonts**: [e.g., Font families, weights, import links]
-- **Heading Fonts**: [e.g., Header font definitions]
+## 2. Typography (Google Fonts OFL)
 
-## 2. Color Palette Tokens
+- **Heading Font**: `[Font Name — weights, Google Fonts / self-hosted WOFF2]`
+- **Body Font**: `[Font Name — weights, Google Fonts / self-hosted WOFF2]`
+- **Code / Data Monospace (if needed)**: `[Deliberate Google Font mono, e.g. JetBrains Mono / Azeret Mono]`
+- **Fallback Calibration**: `[font-size-adjust: from-font + @font-face overrides]`
+- **Type Gotchas**: `[e.g., use body font or lining-nums tabular-nums for prices; min display size; ligature flags]`
 
-Define your specific theme colors (e.g., HEX color variables, semantic usages):
+## 3. Color Palette Tokens
 
-- **Background**: `--color-bg`
-- **Text**: `--color-text`
-- **Accents**: `--color-primary`, `--color-secondary`
+Define semantic roles with `light-dark()` (plus media query / `@supports` fallbacks):
 
-## 3. Custom Component Patterns
+- **Background**: `--color-bg` (`#...`)
+- **Surface**: `--color-surface` (`#...`)
+- **Text**: `--color-text` (`#...`), `--color-text-muted` (`#...`)
+- **Main Brand**: `--color-primary` (`#...`)
+- **Accent**: `--color-accent` (`#...`)
+- **Supporting**: `--color-support` (`#...`)
 
-Document any custom UI elements, interaction styles, or custom widgets (e.g., side navigation, specialized interactive sections).
+## 4. Art Direction, Media & Iconography
+
+- **Photography / Visuals**: `[Lighting, contrast, cropping, texture, color grading — no stock clichés]`
+- **Icons**: `[SVG icon library/stroke weight; no autonomous emojis]`
+- **Logo Usage**: `[Asset paths, clearspace, light/dark variants, misuse rules]`
+
+## 5. Voice & Copy Rules
+
+- **Tone**: `[Concise description of how the brand speaks]`
+- **Project Vocabulary**: `[Preferred terms / additional banned terms]`
+
+## 6. Component Patterns & Approved Exceptions
+
+- **Custom UI Patterns**: `[Navigation, cards, interactive widgets, layout signature moves]`
+- **Approved Core Exceptions**: `[List any intentionally retained font/color/layout that overlaps DESIGN-SYSTEM.core.md §9]`

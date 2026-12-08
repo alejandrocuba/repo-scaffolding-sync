@@ -1,64 +1,67 @@
 # Core Design System Specification
 
-This document is the **single source of truth** for central visual styling, layout responsiveness, animation performance, and accessibility standards across all projects.
-
 > [!NOTE]
->
-> - Synced from `alejandrocuba/dynamic-scaffolding` GitHub repository. Do not edit directly; changes will be overwritten on updates.
-> - Project-specific typography, assets, colors, and components are defined in the project's root `DESIGN-SYSTEM.md` and inherit these rules.
+> Synced read-only from `alejandrocuba/dynamic-scaffolding`. Project identity, tokens & approved exceptions live in root `DESIGN-SYSTEM.md` (inherits core, overrides defaults).
 
-## 1. Performance & Rendering Philosophy
+## 1. Perf & Rendering
 
-- **Rendering**: Use `content-visibility: auto` + `contain-intrinsic-size` (using relative units `lh`/`rem`) on off-screen/content-heavy sections to prevent DOM render lag. Use `contain: layout style paint` for component isolation.
-- **Transitions**: Use `transition-behavior: allow-discrete` + `@starting-style` to animate discrete properties (e.g., toggling `display: none` or `<dialog>`/`popover` overlays) natively.
+- Off-screen/heavy sections: `content-visibility: auto` + `contain-intrinsic-size` (`lh`/`rem`); isolate components w/ `contain: layout style paint`.
+- Discrete transitions (`display: none`, `<dialog>`, `popover`): `transition-behavior: allow-discrete` + `@starting-style`.
 
-## 2. Animation & Interaction Guardrails
+## 2. Animation & Interaction
 
-- **Compositor**: Animate only CSS-first properties: `transform` (including individual translation/rotation properties) and `opacity`. Do not animate layout-triggering properties (`width`, `height`, margins, offsets).
-- **Speed**: Keep durations snappy (normally `<300ms`) using standard ease-in-out (`cubic-bezier(0.4, 0, 0.2, 1)`) or physics-based easing (`linear()` / spring).
-- **Reduced Motion**: Respect `prefers-reduced-motion` by scaling down or adjusting durations (using an `--animation-reduced` property) rather than flatly disabling all animations.
-- **Interactivity & States**:
-  - Use `:focus-visible` with `outline` + `outline-offset` for custom focus rings. Never use `outline: none` without a visible alternative.
-  - Use `:user-invalid` / `:user-valid` for form validation to avoid showing premature errors on load.
-  - Use `:has()` for parent styling based on child states (e.g., `form:has(:invalid)`), avoiding JS-staged classes.
+- Compositor-only: animate `transform` (incl. `translate`/`rotate`/`scale`) & `opacity`; ban layout triggers (`width`/`height`/margins/offsets).
+- Timing: `<300ms`; `cubic-bezier(0.4, 0, 0.2, 1)` or `linear()`/spring.
+- `prefers-reduced-motion`: scale/shorten via `--animation-reduced` (don't flat-disable all motion).
+- States: `:focus-visible` w/ `outline` + `outline-offset` (never `outline: none` w/o visible alt); `:user-invalid`/`:user-valid` (no premature load errors); `:has()` for parent state styling (avoid JS classes).
 
-## 3. Layout, Responsiveness & Viewports
+## 3. Layout & Viewports
 
-- **Logical Properties**: Use logical properties (`inline-size`, `block-size`, `margin-inline`, `padding-block`, `inset-inline-start`) instead of physical properties (`width`, `height`, etc.) to support RTL and system translations natively.
-- **Container Queries**: Require `@container` queries (`container-type: inline-size` or `size` on parents) for components. Avoid viewport media queries. Use `cqi`/`cqb` units for fluid internal spacing/typography.
-- **Grid & Subgrid**: Use CSS Grid for 2D structures and Flexbox for 1D. Use `subgrid` (`grid-template-rows: subgrid`) to align nested content (titles, metadata, CTA blocks) across sibling grid cards. Set item spacing using `gap` instead of margins.
-- **Viewport Mechanics**: Use dynamic viewport units (`dvh`/`dvw` or `dvb`/`dvi`) for full-viewport sizing. Avoid horizontal overflow: never use `100vw` for full-width blocks; prefer `100%` or `100dvw`.
-- **Layout Stability**: Apply `scrollbar-gutter: stable` to scrollable containers to prevent shifts when content length changes.
+- Logical props (`inline-size`, `block-size`, `margin-inline`, `padding-block`, `inset-inline-start`) over physical props (RTL/i18n).
+- Components: `@container` queries (`container-type: inline-size|size`, `cqi`/`cqb`) over viewport media queries.
+- Grid (2D) + `subgrid` (`grid-template-rows: subgrid`) for sibling card alignment; Flexbox (1D); spacing via `gap`.
+- Viewports: `dvh`/`dvw`/`dvb`/`dvi`; ban `100vw` (use `100%` or `100dvw` to prevent horizontal overflow).
+- Scroll stability: `scrollbar-gutter: stable`.
 
-## 4. Typography Rules
+## 4. Typography
 
-- **Sizing**: Use relative units (`rem`, `em`). Banish absolute `px`. Combine viewport/container units in `clamp()` (e.g., `clamp(1rem, 0.8rem + 1cqi, 2.5rem)`) for fluid scaling.
-- **Line Height**: Maintain unitless values: `1.5`-`1.6` for body text, and `1.2`-`1.3` for headings.
-- **Wrapping**: Use `text-wrap: balance` for headings (under 4 lines) and `text-wrap: pretty` for paragraphs. Apply selectively.
-- **Fallbacks**: Declare generic fallbacks (e.g., `system-ui, sans-serif`) on all font-family definitions.
+- Units: `rem`/`em` (ban `px` font sizes); fluid `clamp()` combining `rem` + `cqi`/`vw` w/ `max <= 2.5 * min` (WCAG 1.4.4 200% zoom).
+- Text boxes: ban fixed `height`/`block-size` (use `min-block-size`, WCAG 1.4.12); cap body measure `max-inline-size: 60ch`–`70ch`.
+- Unitless `line-height`: `1.5`–`1.6` body, `1.2`–`1.3` headings.
+- Wrapping: `text-wrap: balance` (headings `<4` lines, never on boxed elements w/ bg/border) & `text-wrap: pretty` (paragraphs); never on `*`.
+- CLS-free fallbacks: pair brand fonts w/ `font-size-adjust: from-font` (`cap-height from-font` caps, `ch-width from-font` mono) + metric-calibrated `@font-face` fallbacks (`size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`, `font-display: swap`) + generic family (`sans-serif|serif|monospace`).
+- Type craft: `font-variant-numeric: lining-nums tabular-nums` on prices/metrics/tables; verify weights/italics exist; keep thin-stroke display faces large on clean backgrounds; disable colliding ligatures.
 
-## 5. Accessibility & HTML Validation
+## 5. Accessibility & HTML
 
-- **Semantics**: Use semantic HTML5 tags (`<main>`, `<section>`, etc.) and correct ARIA mapping.
-- **Validation**: Maintain valid HTML layouts. Avoid duplicate IDs, nesting interactive elements (e.g., `<button>` inside `<a>`), and invalid DOM parenting (e.g., non-list items directly inside `<ul>`).
-- **Forms & Inputs**: Always use explicit `<label>` associations and provide correct `autocomplete` attributes on inputs to support native browser password managers and autofill.
-- **Touch Targets**: Enforce a minimum target size of `44px x 44px` on mobile screens using padding or logical dimensions.
-- **Contrast**: Satisfy WCAG 2.2 AA (min. 4.5:1 for body copy, 3:1 for headers/interactive borders).
-- **Forced Colors Mode**: Ensure layouts remain usable in High Contrast Mode. Do not rely on background-images, box-shadows, or gradients for borders/indicators. Use `border` or `outline` styled with system color keywords (e.g. `CanvasText`, `LinkText`, `ButtonText`, `Highlight`) inside `@media (forced-colors: active)`.
+- Semantic HTML5 (`<main>`, `<section>`, etc.) + valid ARIA; no duplicate IDs, nested interactives (`<button>` in `<a>`), or invalid DOM parenting.
+- Forms: explicit `<label>` + valid `autocomplete`.
+- Mobile touch targets: `>= 44px x 44px`.
+- Contrast: WCAG 2.2 AA (`>= 4.5:1` body, `>= 3:1` headings/UI borders).
+- Forced Colors: usable under `@media (forced-colors: active)`; use `border`/`outline` w/ system keywords (`CanvasText`, `LinkText`, `ButtonText`, `Highlight`), never rely solely on `background-image`/`box-shadow`/gradients.
 
 ## 6. Theming & Dark Mode
 
-- **Anti-FOUC**: Declare supported schemes using `<meta name="color-scheme" content="light dark">` in the document `<head>`. Load user themes via a brief inline blocking script reading from `localStorage`.
-- **System Color-Scheme**: Set `color-scheme: light dark` on `:root`/`html` to automatically theme default scrollbars and native inputs.
-- **Semantic Tokens**: Define design colors using `light-dark()`, with media query and `@supports` checks to supply fallbacks for older browsers (see standard template pattern in `DESIGN-SYSTEM.md`).
-- **Subtree Isolation**: Override the global theme locally (e.g., `color-scheme: dark` on code blocks/media players) as needed.
+- Anti-FOUC: `<meta name="color-scheme" content="light dark">` in `<head>` + brief inline blocking script reading `localStorage`.
+- `:root` `color-scheme: light dark`; semantic tokens via `light-dark()` + media query/`@supports` fallback; local subtree override (`color-scheme: dark`) as needed.
 
-## 7. Media & Asset Performance
+## 7. Media & Assets
 
-- **Layout Shift (CLS)**: Always specify explicit `width` and `height` dimensions or CSS `aspect-ratio` on `<img>` elements. Banish stretched/distorted images (use `object-fit: cover`/`contain`).
-- **Resource Priority (LCP)**: Bypassing lazy loading for above-the-fold/hero assets; utilize `fetchpriority="high"` or `preload`. Apply `<img loading="lazy">` to all off-screen assets.
-- **Modern Formats**: Serve raster images in next-gen formats (AVIF or WebP) rather than legacy JPEGs/PNGs for optimal payload sizes.
+- CLS: explicit `width`/`height` or `aspect-ratio` on `<img>`; `object-fit: cover|contain` (no distortion).
+- LCP: hero/above-the-fold eager + `fetchpriority="high"`/`preload`; off-screen `loading="lazy"`.
+- Formats: AVIF/WebP over JPEG/PNG.
 
-## 8. Styling Adherence
+## 8. Governance, Tokens & Discrepancies
 
-- **Tokens**: Strictly use core and project-specific design tokens. Never write ad-hoc styles, hardcoded colors, or custom fonts without authorization.
+- Tokens: strictly use core + local `DESIGN-SYSTEM.md` tokens; no unauthorized ad-hoc styles/colors/fonts.
+- Precedence: local `DESIGN-SYSTEM.md` overrides §9 defaults (zero silent regressions on existing repos).
+- Discrepancies: if existing repo tokens/styles conflict w/ §9 or brand rules are missing/ambiguous, **never silently alter them** — report to developer and propose resolution options (`register approved exception` | `migrate to on-brand alternative` | `keep as-is`).
+- Context inference: infer project archetype (editorial/portfolio vs web app/PWA/tool) from repo codebase.
+
+## 9. Anti-Slop Defaults & Brand Hygiene
+
+- **Fonts (Google Fonts OFL only for new/custom fonts)**: ban generic/AI defaults as primary brand faces across all archetypes (`Inter`, `Roboto`, `Poppins`, `Montserrat`, `Open Sans`, `Lato`, `Arial`, `Helvetica`, `Space Grotesk`, `DM Sans`, `DM Serif`, `Playfair Display`, `Cormorant Garamond`, `Fraunces`, `Archivo`, `IBM Plex`, `system-ui`); ban decorative monospace micro-labels (real code/data uses a deliberate Google Font monospace).
+- **Color clichés**: ban purple/violet/blue-purple gradients; cream/beige + terracotta/orange; black + single neon/acid/bright-red/vermilion pop.
+- **Layout clichés**: ban uniform rounded-card+soft-shadow per section; colored side-bar on every card; blanket frosted glass; centered-everything symmetry; dense thin-ruled newspaper columns; tiny uppercase kicker above every heading; boilerplate hero skeleton (top-left logo, kicker, giant H1, para, CTA); uniform rounded image tiles; 1 colored word per headline. Commit to deliberate hierarchy/asymmetry.
+- **Emojis, Icons & Logos**: never autonomously insert emojis (as UI icons/decor) or invent/place brand logos; use consistent SVG icons. Add emojis/specific logos only when explicitly requested by user — ask user first if needed. Ban generic smiling-at-laptop stock photos.
+- **Copy (EN; apply semantically across languages)**: ban AI clichés in generated copy/placeholders (`Elevate`, `Unlock`, `Transform`, `Empower`, `Discover`, `Welcome to`, `Seamless`, `Curated`, `Journey`, `Solutions`, `Game-changing`).

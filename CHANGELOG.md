@@ -2,17 +2,15 @@
 
 ## [1.2.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.1...v1.2.2) (2026-12-07)
 
-
 ### Bug Fixes
 
-* **ci:** extend auto-merge polling window to 3 minutes ([#18](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/18)) ([8cf88ad](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/8cf88aded3a1130d75546a8605652674949dc00f))
+- **ci:** extend auto-merge polling window to 3 minutes ([#18](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/18)) ([8cf88ad](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/8cf88aded3a1130d75546a8605652674949dc00f))
 
 ## [1.2.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.0...v1.2.1) (2026-12-07)
 
-
 ### Bug Fixes
 
-* **ci:** publish github release after auto-merging release pr ([#16](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/16)) ([b3e6b34](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/b3e6b34b59fdb027db9ba309950eb234d2a4e627))
+- **ci:** publish github release after auto-merging release pr ([#16](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/16)) ([b3e6b34](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/b3e6b34b59fdb027db9ba309950eb234d2a4e627))
 
 ## [1.2.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.1.1...v1.2.0) (2026-12-06)
 
