@@ -307,11 +307,19 @@ for REPO in "${TARGET_REPOS[@]}"; do
     echo "--------------------------------------------------"
   fi
 
-  if ( sync_repo "$REPO" ); then
+  set +e
+  (
+    set -euo pipefail
+    sync_repo "$REPO"
+  )
+  SYNC_EXIT=$?
+  set -e
+
+  if [ "$SYNC_EXIT" -eq 0 ]; then
     echo "Successfully synchronized: $REPO"
     SUCCESSFUL_REPOS+=("$REPO")
   else
-    echo "::error::Synchronization failed for repository: $REPO"
+    echo "::error::Synchronization failed for repository: $REPO (exit code $SYNC_EXIT)"
     FAILED_REPOS+=("$REPO")
   fi
 
