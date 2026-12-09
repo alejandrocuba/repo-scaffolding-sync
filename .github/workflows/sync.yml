@@ -84,3 +84,58 @@ jobs:
           SYNC_TOKEN_YOLANDASANTACRUZ: ${{ secrets.SYNC_TOKEN_YOLANDASANTACRUZ }}
           SYNC_TOKEN_ZELENIA_LABS: ${{ secrets.SYNC_TOKEN_ZELENIA_LABS }}
         run: .github/scripts/sync-repos.sh "${{ matrix.repo }}"
+
+  notify-failure:
+    name: Notify on Sync Failure
+    needs: sync-scaffolding
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Create or Update Failure Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ISSUE_TITLE="🚨 Scaffolding Sync Failed"
+          FAILED_JOBS=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
+            --jq '.jobs[] | select(.conclusion == "failure") | "\(.id)|\(.name)|\(.html_url)"')
+
+          DETAILS=""
+          while IFS='|' read -r JOB_ID JOB_NAME JOB_URL; do
+            [ -z "$JOB_ID" ] && continue
+            DETAILS+="- **[$JOB_NAME]($JOB_URL)**"$'\n'
+            ERR_LINES=$(gh run view "$RUN_ID" --job="$JOB_ID" --log 2>/dev/null \
+              | grep -E "HTTP [45][0-9]{2}|fatal:|Error:|::error::" \
+              | tail -n 5 \
+              | sed 's/^[^Z]*Z //' || true)
+            if [ -n "$ERR_LINES" ]; then
+              DETAILS+='```text'$'\n'"$ERR_LINES"$'\n''```'$'\n'
+            fi
+          done <<< "$FAILED_JOBS"
+
+          if [ -z "$DETAILS" ]; then
+            DETAILS="- One or more sync jobs failed. Check the [workflow run]($RUN_URL) for details."
+          fi
+
+          BODY="### Scaffolding Synchronization Pipeline Failed
+
+          **Workflow Run:** $RUN_URL
+          **Commit:** \`${{ github.sha }}\`
+
+          #### Failed Jobs
+          $DETAILS"
+
+          EXISTING_ISSUE=$(gh issue list --repo "$GH_REPO" --state open \
+            --search "in:title \"$ISSUE_TITLE\"" --json number,title \
+            --jq '.[] | select(.title == "'"$ISSUE_TITLE"'") | .number' | head -n 1)
+
+          if [ -n "$EXISTING_ISSUE" ]; then
+            gh issue comment "$EXISTING_ISSUE" --repo "$GH_REPO" --body "$BODY"
+          else
+            gh issue create --repo "$GH_REPO" --title "$ISSUE_TITLE" --body "$BODY"
+          fi
