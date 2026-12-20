@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.3.1...v1.4.0) (2026-12-20)
+
+
+### Features
+
+* add angularidades-website to target repos ([#25](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/25)) ([8521b37](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/8521b3779bccf6ed0a8f0434464836a03cb41b98))
+
 ## [1.3.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.3.0...v1.3.1) (2026-12-09)
 
 
