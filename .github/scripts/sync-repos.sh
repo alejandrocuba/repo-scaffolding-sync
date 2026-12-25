@@ -150,6 +150,12 @@ sync_repo() {
       continue
     fi
 
+    # Skip Lighthouse CI workflow if target repository doesn't configure lighthouserc.json
+    if [ "$FILE" = ".github/workflows/lighthouse-ci.yml" ] && [ ! -f "$REPO_DIR/lighthouserc.json" ]; then
+      echo "Skipping .github/workflows/lighthouse-ci.yml: Target repository does not configure lighthouserc.json."
+      continue
+    fi
+
     local SRC="$PROJECT_ROOT/templates/$FILE"
     local DEST="$REPO_DIR/$FILE"
 

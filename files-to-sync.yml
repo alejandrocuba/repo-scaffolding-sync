@@ -16,5 +16,6 @@ files:
   - .prettierignore
   - .github/workflows/release-please.yml
   - .github/workflows/pr-title-check.yml
+  - .github/workflows/lighthouse-ci.yml
   - .commitlintrc.json
   - .husky/commit-msg
