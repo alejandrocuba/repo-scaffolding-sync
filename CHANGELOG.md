@@ -2,17 +2,15 @@
 
 ## [1.3.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.3.0...v1.3.1) (2026-12-09)
 
-
 ### Bug Fixes
 
-* **ci:** fail on sync errors and notify via issue ([#22](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/22)) ([b7059a2](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/b7059a2a8439c29b75df7714e6363c5a470daaee))
+- **ci:** fail on sync errors and notify via issue ([#22](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/22)) ([b7059a2](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/b7059a2a8439c29b75df7714e6363c5a470daaee))
 
 ## [1.3.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.2...v1.3.0) (2026-12-08)
 
-
 ### Features
 
-* **templates:** add anti-slop design guardrails and compact core specs ([#20](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/20)) ([c5307df](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/c5307dfab429e790ca89781c6dc3c75f33a5a1fd))
+- **templates:** add anti-slop design guardrails and compact core specs ([#20](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/20)) ([c5307df](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/c5307dfab429e790ca89781c6dc3c75f33a5a1fd))
 
 ## [1.2.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.2.1...v1.2.2) (2026-12-07)
 
