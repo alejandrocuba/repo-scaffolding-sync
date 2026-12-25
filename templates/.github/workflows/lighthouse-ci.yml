@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   lighthouse:
@@ -31,4 +32,6 @@ jobs:
         run: pnpm run build
 
       - name: Run Lighthouse CI
+        env:
+          LHCI_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpx @lhci/cli@0.15.x autorun
