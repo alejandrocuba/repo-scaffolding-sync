@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.4.0...v1.5.0) (2026-12-25)
+
+
+### Features
+
+* **ci:** sync opt-in Lighthouse CI workflow and harden release-please ([#28](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/28)) ([b13637b](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/b13637b930ca6d5e4b3321e77f72e8064e65a44a))
+
 ## [1.4.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.3.1...v1.4.0) (2026-12-20)
 
 
