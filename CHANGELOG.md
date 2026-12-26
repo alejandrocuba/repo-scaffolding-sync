@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.5.1...v1.5.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* keep .wrangler/Playwright ignores and dedupe pnpm-workspace header ([#32](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/32)) ([dff4660](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/dff46604a7cf05dfadbbfe8f4358a5fe4183cb3d))
+
 ## [1.5.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.5.0...v1.5.1) (2026-12-26)
 
 
