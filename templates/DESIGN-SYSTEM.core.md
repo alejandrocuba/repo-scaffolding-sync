@@ -50,6 +50,7 @@
 - CLS: explicit `width`/`height` or `aspect-ratio` on `<img>`; `object-fit: cover|contain` (no distortion).
 - LCP: hero/above-the-fold eager + `fetchpriority="high"`/`preload`; off-screen `loading="lazy"`.
 - Formats: AVIF/WebP over JPEG/PNG.
+- App icons (Level 1 PWA): ship `favicon.svg`, `apple-touch-icon.png` (`180x180`), `192x192` + `512x512` (`purpose: "any"`), and opaque `512x512` (`purpose: "maskable"`, mark centered in 80% safe zone); never combine `"any maskable"`.
 
 ## 8. Governance, Tokens & Discrepancies
 

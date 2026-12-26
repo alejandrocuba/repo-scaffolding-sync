@@ -35,6 +35,7 @@
 - Cleanup: clear timeouts, remove listeners, dispose subscriptions.
 - INP: avoid long sync main-thread tasks; yield during heavy processing.
 - Modern APIs: `fetch` only; ban `document.write`, sync XHR.
+- PWA (Level 1 by default): Web App Manifest (`id`, `start_url`, `scope`, `display`, `192x192` + `512x512` `any` + `512x512` `maskable` icons, `apple-touch-icon`); no Service Worker on static sites (opt-in via `vite-plugin-pwa` for offline-capable Web Apps only; never `@angular/pwa` on AnalogJS).
 
 ## 7. CSS-First
 
