@@ -180,11 +180,29 @@ def main():
             
     # Write custom consumer blocks
     if custom_consumer_keys:
-        output_lines.append("# ==============================================================================")
-        output_lines.append("# Project-Specific Custom Workspace Settings")
-        output_lines.append("# ==============================================================================")
+        banner_line = "# =============================================================================="
+        banner_title = "# Project-Specific Custom Workspace Settings"
+        output_lines.append(banner_line)
+        output_lines.append(banner_title)
+        output_lines.append(banner_line)
         for key in custom_consumer_keys:
-            output_lines.extend(consumer_blocks[key])
+            cleaned_lines = []
+            i = 0
+            block = consumer_blocks[key]
+            while i < len(block):
+                if (
+                    i + 2 < len(block)
+                    and block[i].strip() == banner_line
+                    and block[i + 1].strip() == banner_title
+                    and block[i + 2].strip() == banner_line
+                ):
+                    i += 3
+                    continue
+                cleaned_lines.append(block[i])
+                i += 1
+            while cleaned_lines and not cleaned_lines[0].strip():
+                cleaned_lines.pop(0)
+            output_lines.extend(cleaned_lines)
             output_lines.append("")
             
     # Clean up multiple trailing newlines
