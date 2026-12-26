@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.5.0...v1.5.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* ignore CHANGELOG.md in .prettierignore template ([#30](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/30)) ([4bbc69a](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/4bbc69afd29da7e2fe4f92950bec219137d0d8b7))
+
 ## [1.5.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.4.0...v1.5.0) (2026-12-25)
 
 
