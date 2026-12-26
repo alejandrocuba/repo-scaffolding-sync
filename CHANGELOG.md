@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.5.2...v1.6.0) (2026-12-26)
+
+
+### Features
+
+* **templates:** add Level 1 PWA guidelines to core templates ([#34](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/34)) ([f11b6eb](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/f11b6eb5a74c1dcdfe5a67d90230a4d673e4f191))
+
 ## [1.5.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.5.1...v1.5.2) (2026-12-26)
 
 
