@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.7.0...v1.8.0) (2026-12-27)
+
+
+### Features
+
+* add marketalerts to target repos ([#38](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/38)) ([707dc08](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/707dc08e6ac3186f47cd02bbd96f9030dfaa1179))
+
 ## [1.7.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.6.0...v1.7.0) (2026-12-27)
 
 
