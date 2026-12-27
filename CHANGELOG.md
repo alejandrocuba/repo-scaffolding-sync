@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.8.0...v1.9.0) (2026-12-27)
+
+
+### Features
+
+* sync conventional-commit PR template to target repos ([#41](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/41)) ([ee42ba6](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/ee42ba6c60846db3a1bae5f2d418ba108a27462f))
+
 ## [1.8.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.7.0...v1.8.0) (2026-12-27)
 
 
