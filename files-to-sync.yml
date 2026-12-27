@@ -17,5 +17,6 @@ files:
   - .github/workflows/release-please.yml
   - .github/workflows/pr-title-check.yml
   - .github/workflows/lighthouse-ci.yml
+  - .github/pull_request_template.md
   - .commitlintrc.json
   - .husky/commit-msg
