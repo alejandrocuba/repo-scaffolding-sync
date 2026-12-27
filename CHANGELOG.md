@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.6.0...v1.7.0) (2026-12-27)
+
+
+### Features
+
+* **ci:** auto-normalize branch-style PR titles in pr-title-check ([#36](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/36)) ([dcd0750](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/dcd0750565d866531d214de4dd1618fb430feadd))
+
 ## [1.6.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.5.2...v1.6.0) (2026-12-26)
 
 
