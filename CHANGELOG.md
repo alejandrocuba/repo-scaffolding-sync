@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.9.1...v1.9.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **ci:** serialize release-please and retry merge when checks pass ([#45](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/45)) ([08868cd](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/08868cd2f7c2ebe836b1e56dc345e4f815a028f3))
+
 ## [1.9.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.9.0...v1.9.1) (2026-12-29)
 
 
