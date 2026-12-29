@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.9.0...v1.9.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **templates:** use RELEASE_PLEASE_TOKEN for release-please auto-merge ([#43](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/43)) ([23069c7](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/23069c7f7e2f4a351e9ce1d4d938bbd639a16631))
+
 ## [1.9.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.8.0...v1.9.0) (2026-12-27)
 
 
