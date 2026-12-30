@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.9.2...v1.10.0) (2026-12-30)
+
+
+### Features
+
+* **husky:** sync pre-commit hook with format:check and lint ([#47](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/47)) ([5d8d9db](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/5d8d9db6e4c838fb6a95eb731bd642ab1664caa3))
+
 ## [1.9.2](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.9.1...v1.9.2) (2026-12-29)
 
 
