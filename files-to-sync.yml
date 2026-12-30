@@ -20,3 +20,4 @@ files:
   - .github/pull_request_template.md
   - .commitlintrc.json
   - .husky/commit-msg
+  - .husky/pre-commit
