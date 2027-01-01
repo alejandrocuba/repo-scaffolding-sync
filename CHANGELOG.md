@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.10.0...v1.11.0) (2027-01-01)
+
+
+### Features
+
+* register alejandrocuba/zorphdark-blog ([#49](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/49)) ([3adc11c](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/3adc11c55d38d2712d139aa9780f4fc3929049a4))
+
 ## [1.10.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.9.2...v1.10.0) (2026-12-30)
 
 
