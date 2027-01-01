@@ -17,10 +17,13 @@
 
 - Comment/flag non-obvious, legacy, or surprising logic only.
 - Single source of truth: never duplicate CSS token values (hex codes, font stacks, spacing, radii) in `DESIGN-SYSTEM.md`; reference the CSS token file (e.g., `src/styles/tokens.css`).
+- No concrete versions in docs: never hardcode dependency/framework version numbers (or volatile counts/dates) in `README.md` or `AGENTS.md`; `package.json` and the lockfile are the source of truth.
 
 ## 4. Dependencies & Formatting
 
 - `pnpm` only; human approval required for `package.json`/lockfile edits.
+- CLI-only installs & scaffolds: never hardcode versions from memory in `package.json`. Install via `pnpm add`, verify live versions via `pnpm view <pkg> version peerDependencies`, and scaffold via official CLIs (`pnpm create analog@latest` for AnalogJS; `pnpm dlx @angular/cli@latest new` / `ng add` / `ng update` for Angular).
+- Dependency hygiene: run `pnpm peers check` on upgrades and `pnpm audit --audit-level=high` in CI.
 - Prettier per shared `.prettierrc` must pass pre-merge.
 
 ## 5. Security
