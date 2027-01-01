@@ -22,7 +22,7 @@
 ## 4. Dependencies & Formatting
 
 - `pnpm` only; human approval required for `package.json`/lockfile edits.
-- CLI-only installs & scaffolds: never hardcode versions from memory in `package.json`. Install via `pnpm add`, verify live versions via `pnpm view <pkg> version peerDependencies`, and scaffold via official CLIs (`pnpm create analog@latest` for AnalogJS; `pnpm dlx @angular/cli@latest new` / `ng add` / `ng update` for Angular).
+- CLI-only installs, scaffolds & upgrades: never hand-edit versions in `package.json`. Install via `pnpm add`, verify live versions via `pnpm view <pkg> version peerDependencies`, scaffold via official CLIs (`pnpm create analog@latest`, `pnpm dlx @angular/cli@latest new`), and upgrade — especially majors — via official CLI/migration tools (`ng update`, framework codemods, `pnpm up`).
 - Dependency hygiene: run `pnpm peers check` on upgrades and `pnpm audit --audit-level=high` in CI.
 - Prettier per shared `.prettierrc` must pass pre-merge.
 
