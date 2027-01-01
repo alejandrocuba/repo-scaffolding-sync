@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+pnpm run --if-present typecheck && pnpm run --if-present test
