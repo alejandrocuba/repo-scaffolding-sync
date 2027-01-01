@@ -1,7 +1,7 @@
 # Core Design System Specification
 
 > [!NOTE]
-> Synced read-only from `alejandrocuba/dynamic-scaffolding`. Project identity, tokens & approved exceptions live in root `DESIGN-SYSTEM.md` (inherits core, overrides defaults).
+> Synced read-only from `alejandrocuba/repo-scaffolding-sync`. Project identity, token roles & approved exceptions live in root `DESIGN-SYSTEM.md` (inherits core, overrides defaults). Concrete token values live exclusively in CSS (e.g., `src/styles/tokens.css`).
 
 ## 1. Perf & Rendering
 
@@ -54,7 +54,7 @@
 
 ## 8. Governance, Tokens & Discrepancies
 
-- Tokens: strictly use core + local `DESIGN-SYSTEM.md` tokens; no unauthorized ad-hoc styles/colors/fonts.
+- Tokens: concrete values (hex colors, font stacks, spacing, radii, shadows) live exclusively in the project's CSS token file (e.g., `src/styles/tokens.css`). Reference semantic token names in `DESIGN-SYSTEM.md` without duplicating CSS values; no unauthorized ad-hoc styles/colors/fonts.
 - Precedence: local `DESIGN-SYSTEM.md` overrides §9 defaults (zero silent regressions on existing repos).
 - Discrepancies: if existing repo tokens/styles conflict w/ §9 or brand rules are missing/ambiguous, **never silently alter them** — report to developer and propose resolution options (`register approved exception` | `migrate to on-brand alternative` | `keep as-is`).
 - Context inference: infer project archetype (editorial/portfolio vs web app/PWA/tool) from repo codebase.

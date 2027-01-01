@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > Extends [Core Design System Specification (DESIGN-SYSTEM.core.md)](DESIGN-SYSTEM.core.md).
-> Single source of truth for project brand identity, visual tokens, art direction, and approved exceptions. Local rules override core defaults; on discrepancies, ask the developer before altering existing styles.
+> Visual identity, token roles, art direction, and approved exceptions. All concrete CSS values (hex colors, font stacks, spacing, radii, shadows) live exclusively in `src/styles/tokens.css` — never duplicate them here. Local rules override core defaults; on discrepancies, ask the developer before altering existing styles.
 
 ## 1. Visual Direction & Brand Identity
 
@@ -23,14 +23,14 @@
 
 ## 3. Color Palette Tokens
 
-Define semantic roles with `light-dark()` (plus media query / `@supports` fallbacks):
+Define concrete values with `light-dark()` (plus media query / `@supports` fallbacks) in `src/styles/tokens.css`. Document only semantic roles here:
 
-- **Background**: `--color-bg` (`#...`)
-- **Surface**: `--color-surface` (`#...`)
-- **Text**: `--color-text` (`#...`), `--color-text-muted` (`#...`)
-- **Main Brand**: `--color-primary` (`#...`)
-- **Accent**: `--color-accent` (`#...`)
-- **Supporting**: `--color-support` (`#...`)
+- **Background**: `--color-bg`
+- **Surface**: `--color-surface`
+- **Text**: `--color-text`, `--color-text-muted`
+- **Main Brand**: `--color-primary`
+- **Accent**: `--color-accent`
+- **Supporting**: `--color-support`
 
 ## 4. Art Direction, Media & Iconography
 

@@ -1,7 +1,7 @@
 # Core Agentic Engineering Protocols
 
 > [!NOTE]
-> Synced read-only from `alejandrocuba/dynamic-scaffolding`. Project overrides: `AGENTS.md`. Design/a11y/markup: [DESIGN-SYSTEM.core.md](DESIGN-SYSTEM.core.md) + `DESIGN-SYSTEM.md`.
+> Synced read-only from `alejandrocuba/repo-scaffolding-sync`. Project overrides: `AGENTS.md`. Design/a11y/markup: [DESIGN-SYSTEM.core.md](DESIGN-SYSTEM.core.md) + `DESIGN-SYSTEM.md`.
 
 ## 1. Determinism
 
@@ -16,6 +16,7 @@
 ## 3. Documentation
 
 - Comment/flag non-obvious, legacy, or surprising logic only.
+- Single source of truth: never duplicate CSS token values (hex codes, font stacks, spacing, radii) in `DESIGN-SYSTEM.md`; reference the CSS token file (e.g., `src/styles/tokens.css`).
 
 ## 4. Dependencies & Formatting
 
