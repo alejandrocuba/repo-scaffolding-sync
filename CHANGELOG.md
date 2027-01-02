@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.11.0...v1.12.0) (2027-01-02)
+
+
+### Features
+
+* **templates:** add pre-push test hook, parallel ci.yml, and pin action SHAs ([#56](https://github.com/alejandrocuba/repo-scaffolding-sync/issues/56)) ([7de0cb8](https://github.com/alejandrocuba/repo-scaffolding-sync/commit/7de0cb8bfded36fbebef59a7469d0583f5c812b6))
+
 ## [1.11.0](https://github.com/alejandrocuba/repo-scaffolding-sync/compare/v1.10.0...v1.11.0) (2027-01-01)
 
 
